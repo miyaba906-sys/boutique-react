@@ -1,32 +1,23 @@
-# React + TypeScript + Vite
+# boutique-react
 
-This template provides a minimal setup to get React working in Vite with HMR and some Oxlint rules.
+Mini-boutique (catalogue, recherche, filtre, panier) en React et TypeScript.
 
-Currently, two official plugins are available:
+## Lancer le projet
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+    npm install
+    npm run dev
 
-## React Compiler
+## Comparaison des ateliers 1 et 2
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+**1. Combien d'appels à afficherPanier() ou afficherCatalogue() ?**
+Dans l'atelier 1 : 6 appels, et afficherCatalogue était aussi passée à 2 écouteurs d'événements.
+Dans l'atelier 2 : aucun, React réaffiche l'écran quand l'état change.
 
-## Expanding the Oxlint configuration
+**2. Quels fichiers sont identiques, et pourquoi ?**
+types.ts et catalogue.ts. Ils ne contiennent que des types et des données.
+outils.ts et panier.ts gardent les mêmes fonctions de calcul, mais j'ai retiré
+le code d'affichage qui s'y trouvait et les fonctions non utilisées.
 
-If you are developing a production application, we recommend enabling type-aware lint rules by installing `tsrs` and editing `.oxlintrc.json`:
-
-```json
-{
-  "$schema": "./node_modules/oxlint/configuration_schema.json",
-  "plugins": ["react", "typescript", "oxc"],
-  "options": {
-    "typeAware": true
-  },
-  "rules": {
-    "react/rules-of-hooks": "error",
-    "react/only-export-components": ["warn", { "allowConstantExport": true }]
-  }
-}
-```
-
-See the [Oxlint rules documentation](https://oxc.rs/docs/guide/usage/linter/rules) for the full list of rules and categories.
+**3. Un avantage et une difficulté**
+Avantage : l'affichage suit automatiquement l'état.
+Difficulté : transmettre les fonctions entre les composants avec les props.
